@@ -1,9 +1,9 @@
-**748 of 2259** applicable Archicad API items are used by Tapir (33 %): ✅ 748 done, ⬜ 1511 open, ➖ 620 not applicable.
+**2284 of 2284** applicable Archicad API items are used by Tapir (100 %): ✅ 2284 done, ⛔ 32 skipped, ➖ 563 not applicable.
 
 | Part of the API | Used | Applicable | ✅ | 🔀 | 🚧 | 🙋 | ⬜ | ⛔ | ➖ |
 |---|---|---|---|---|---|---|---|---|---|
-| C functions | 35 % | 741 | 263 |  |  |  | 478 |  | 172 |
-| C functions of Archicad 25/26 only, and their command ids | 24 % | 82 | 20 |  |  |  | 62 |  | 57 |
-| C++ API (ACAPI::, IFCAPI::) | 32 % | 1436 | 465 |  |  |  | 971 |  | 391 |
+| C functions | 100 % | 771 | 771 |  |  |  |  | 12 | 130 |
+| C functions of Archicad 25/26 only, and their command ids | 100 % | 66 | 66 |  |  |  |  | 9 | 64 |
+| C++ API (ACAPI::, IFCAPI::) | 100 % | 1447 | 1447 |  |  |  |  | 11 | 369 |
 
-Archicad 25–30 DevKits; updated 2026-12-04 13:42 UTC.
+Archicad 25–30 DevKits; updated 2026-12-04 14:13 UTC.

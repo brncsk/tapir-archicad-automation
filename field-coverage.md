@@ -76,7 +76,7 @@ Every field of every Archicad element type, and whether a Tapir command has a ke
 | [`API_RailingFinishType`](#api_railingfinishtype) | 100 % | 2 |  | 2 |  |  |  |
 | [`API_ExternalElemType`](#api_externalelemtype) | 0 % | 1 |  |  | 1 |  |  |
 
-Fields of the Archicad 30 DevKit; an estimate read from the code, updated 2026-12-09 01:43 UTC.
+Fields of the Archicad 30 DevKit; an estimate read from the code, updated 2026-12-09 02:45 UTC.
 
 | | Status |
 |---|---|

@@ -155,10 +155,11 @@ function (GenerateAddOnProject target acVersion devKitDir addOnName addOnSources
     set (AddOnVersionFile "${AddOnSourcesFolderAbsolute}/AddOnVersion.hpp")
     set_property (DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${AddOnVersionFile}")
     file (STRINGS "${AddOnVersionFile}" addOnVersionLine REGEX "^#define ADDON_VERSION ")
-    string (REGEX REPLACE "^#define ADDON_VERSION \"([0-9]+\\.[0-9]+\\.[0-9]+)\".*$" "\\1" addOnVersion "${addOnVersionLine}")
-    if (NOT addOnVersion MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
-        message (FATAL_ERROR "ADDON_VERSION \"MAJOR.MINOR.PATCH\" was not found in ${AddOnVersionFile}")
+    if (NOT addOnVersionLine MATCHES "^#define ADDON_VERSION \"([0-9]+\\.[0-9]+\\.[0-9]+)(\\+[0-9A-Za-z.-]+)?\"")
+        message (FATAL_ERROR "ADDON_VERSION \"MAJOR.MINOR.PATCH\", or \"MAJOR.MINOR.PATCH+BUILD\", was not found in ${AddOnVersionFile}")
     endif ()
+    # The macOS CFBundleShortVersionString takes the three numbers only.
+    set (addOnVersion "${CMAKE_MATCH_1}")
 
     if (WIN32)
         add_custom_command (

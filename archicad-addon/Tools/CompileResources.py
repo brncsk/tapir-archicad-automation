@@ -136,10 +136,10 @@ class WinResourceCompiler (ResourceCompiler):
         # included by RFIX.win/AddOnMain.rc2. The Tapir Installer shows the
         # installed version from its ProductVersion.
         versionHeaderText = (self.sourcesPath / 'AddOnVersion.hpp').read_text (encoding = 'utf-8')
-        match = re.search (r'#define\s+ADDON_VERSION\s+"(\d+)\.(\d+)\.(\d+)"', versionHeaderText)
-        assert match is not None, 'ADDON_VERSION "MAJOR.MINOR.PATCH" was not found in AddOnVersion.hpp'
-        numbers = ','.join (match.groups () + ('0',))
-        version = '.'.join (match.groups ())
+        match = re.search (r'#define\s+ADDON_VERSION\s+"((\d+)\.(\d+)\.(\d+)(?:\+[0-9A-Za-z.-]+)?)"', versionHeaderText)
+        assert match is not None, 'ADDON_VERSION "MAJOR.MINOR.PATCH", or "MAJOR.MINOR.PATCH+BUILD", was not found in AddOnVersion.hpp'
+        numbers = ','.join (match.groups ()[1:] + ('0',))
+        version = match[1]
         lines = [
             '1 VERSIONINFO',
             f'FILEVERSION {numbers}',

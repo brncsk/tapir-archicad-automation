@@ -4215,6 +4215,7 @@ void TapirPalette::ApplyUpdateMenuItemState ()
     }
 }
 
+#if !defined (TAPIR_NO_UPDATE_CHECK)
 // Asked for by CheckForUpdates while the lookup ran: it tells the result once the lookup is done.
 static bool updateResultRequested = false;
 
@@ -4234,12 +4235,12 @@ static void UpdateLookupCompleted ()
         }
     }
 }
+#endif
 
 void TapirPalette::StartUpdateLookup (bool showResult)
 {
 #if defined (TAPIR_NO_UPDATE_CHECK)
     (void) showResult;
-    (void) UpdateLookupCompleted;
 #else
     updateResultRequested = updateResultRequested || showResult;
     VersionChecker::StartCheck (UpdateLookupCompleted);

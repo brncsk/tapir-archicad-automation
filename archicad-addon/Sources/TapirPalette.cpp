@@ -4237,12 +4237,18 @@ static void UpdateLookupCompleted ()
 
 void TapirPalette::StartUpdateLookup (bool showResult)
 {
+#if defined (TAPIR_NO_UPDATE_CHECK)
+    (void) showResult;
+    (void) UpdateLookupCompleted;
+#else
     updateResultRequested = updateResultRequested || showResult;
     VersionChecker::StartCheck (UpdateLookupCompleted);
+#endif
 }
 
 void TapirPalette::StartUpdateCheckAtStart ()
 {
+#if !defined (TAPIR_NO_UPDATE_CHECK)   // without a lookup, the version in use counts as the latest one
     // What the last lookup found, shown until this start's lookup (if any) is done.
     VersionChecker::Release earlier;
     const bool hasEarlier = OnlineChecks::LastUpdateCheck (earlier);
@@ -4259,10 +4265,18 @@ void TapirPalette::StartUpdateCheckAtStart ()
     } else {
         ApplyUpdateMenuItemState ();
     }
+#endif
 }
 
 void TapirPalette::CheckForUpdates ()
 {
+#if defined (TAPIR_NO_UPDATE_CHECK)
+    // Still asked for by a script that needs a newer Tapir
+    DGAlert (DG_INFORMATION, UpdateText (ID_AUTOUPDATE_ALERT_TITLE),
+        GS::UniString::Printf (UpdateText (ID_AUTOUPDATE_USING_VERSION_TEXT), ADDON_VERSION),
+        GS::EmptyUniString,
+        UpdateText (ID_AUTOUPDATE_OK_BUTTON));
+#else
     GS::UniString pendingVersion;
     if (GetPendingAddOnUpdate (pendingVersion)) {
         // An update waits for Archicad to close: no second download
@@ -4298,6 +4312,7 @@ void TapirPalette::CheckForUpdates ()
             GS::EmptyUniString,
             UpdateText (ID_AUTOUPDATE_LATESTVERSION_ALERT_BUTTON));
     }
+#endif
 }
 
 #if defined (WINDOWS)

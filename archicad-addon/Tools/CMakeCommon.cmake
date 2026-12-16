@@ -161,6 +161,15 @@ function (GenerateAddOnProject target acVersion devKitDir addOnName addOnSources
     # The macOS CFBundleShortVersionString takes the three numbers only.
     set (addOnVersion "${CMAKE_MATCH_1}")
 
+    # A version with a build suffix ("3.0.0+name.1") is a build with changes that the releases do not
+    # have. An update to a release would drop them, so such a build does not look for releases.
+    if (CMAKE_MATCH_2)
+        set (updateCheckDefault OFF)
+    else ()
+        set (updateCheckDefault ON)
+    endif ()
+    option (AC_ADDON_UPDATE_CHECK "Look for newer releases of the add-on and offer them." ${updateCheckDefault})
+
     if (WIN32)
         add_custom_command (
             OUTPUT ${ResourceStampFile}
@@ -235,6 +244,9 @@ function (GenerateAddOnProject target acVersion devKitDir addOnName addOnSources
     )
     add_dependencies (${target} ${target}BuildCommit)
     target_include_directories (${target} PRIVATE "${AddOnBuildCommitDir}")
+    if (NOT AC_ADDON_UPDATE_CHECK)
+        target_compile_definitions (${target} PRIVATE TAPIR_NO_UPDATE_CHECK)
+    endif ()
 
     if (WIN32)
         set_target_properties (${target} PROPERTIES SUFFIX ".apx")
